@@ -1,0 +1,3 @@
+import {posts} from '@/lib/blog';import BlogList from '@/components/BlogList';import {Intro} from '@/components/Content';import {metadata as seo} from '@/lib/seo';
+export const metadata=seo('Technical insights','Technical articles and engineering archive.','/blog');
+export default function Page(){const p=posts();return <div className="wrap page"><Intro eyebrow="INSIGHTS" title="Technical insights."><p>Existing article archive preserved during the portfolio migration. Editorial review and new original case studies are planned.</p><p className="small">{p.length} articles</p></Intro><BlogList items={p}/></div>}

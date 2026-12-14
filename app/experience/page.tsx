@@ -1,0 +1,3 @@
+import {experience} from '@/lib/profile';import {Intro} from '@/components/Content';import {metadata as seo} from '@/lib/seo';
+export const metadata=seo('Experience','Professional experience and engineering leadership.','/experience');
+export default function Page(){return <div className="wrap page"><Intro eyebrow="CAREER" title="Professional experience."><p>Selected roles from the existing public professional history.</p></Intro>{experience.map(e=><article className="panel" key={e.company}><p className="eyebrow">{e.period}</p><h2>{e.company}</h2><h3>{e.title}</h3><p>{e.summary}</p><div className="tags">{e.skills.map(s=><span key={s} className="tag">{s}</span>)}</div></article>)}</div>}

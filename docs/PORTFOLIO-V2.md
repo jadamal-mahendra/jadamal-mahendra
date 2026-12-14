@@ -1,0 +1,18 @@
+# Portfolio v2 — implementation baseline
+
+Approved scope: 10 MVP epics, 4 Phase 2 epics, 1 Phase 3 epic. This branch implements an initial MVP foundation, not the full approved release.
+
+Implemented in source: Next.js routes, editorial responsive design, public-profile dataset, selected work, experience and contact pages, article archive, canonical metadata and gated indexing, bounded AI request/response interfaces, rate-limit and consent requirements, optional analytics instrumentation, basic guard tests and CI configuration.
+
+Release blockers:
+- Review full career history, current titles, credentials and original case studies; no new experience-year claim or confidential client data is published.
+- Replace archived April 2025 PDF after owner review.
+- Review tracked environment file and historical exposure securely; rotate exposed credentials where appropriate. The file is removed from this branch only, not from Git history or main.
+- Generate and commit dependency lockfile after successful installation. Review current framework and transitive security advisories; no production rollout until patched and scanned.
+- AI is intentionally disabled unless explicit server configuration and durable quota storage exist. Validate provider model, response quality, prompt injection, rate limits and privacy. Streaming, conversational follow-ups, evidence entailment checks and full evaluation suite remain pending.
+- Verify every legacy article URL, editorial quality, tags, image links, redirects and Search Console data. No article deletion approved. Daily publishing workflow is disabled on this branch only.
+- Complete contact workflow, privacy review, event tracking, keyboard/mobile/visual checks, performance, end-to-end tests and protected Vercel preview before merge.
+- Enable indexing only on verified production domain after owner approval. No automatic production deployment requested.
+- Phase 2 and Phase 3 are intentionally not implemented in this baseline.
+
+Run: npm install; npm test; npm run build; npm run typecheck; npm audit --audit-level=high.

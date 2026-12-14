@@ -1,0 +1,5 @@
+import {cases} from '@/lib/profile';import {metadata as seo} from '@/lib/seo';import {Intro} from '@/components/Content';import {notFound} from 'next/navigation';import Link from 'next/link';
+export function generateStaticParams(){return cases.map(c=>({slug:c.slug}))}
+export const dynamicParams=false;
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const c=cases.find(x=>x.slug===slug);return c?seo(c.title,c.summary,'/work/'+c.slug):{}}
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const c=cases.find(x=>x.slug===slug);if(!c)notFound();return <div className="wrap page"><Intro eyebrow={c.label} title={c.title}><p>{c.summary}</p></Intro><article className="prose">{[['Problem',c.problem],['Engineering approach',c.approach],['Contribution',c.contribution],['Evidence and outcomes',c.outcome]].map(([h,t])=><section key={h}><h2>{h}</h2><p>{t}</p></section>)}<div className="tags">{c.skills.map(s=><span key={s} className="tag">{s}</span>)}</div><p><Link href="/work">← All engineering work</Link></p></article></div>}
