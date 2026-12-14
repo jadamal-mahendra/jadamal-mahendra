@@ -13,7 +13,7 @@ try{
  const data=await Promise.all(files.map(async f=>JSON.parse(await readFile('src/content/blog/'+f,'utf8'))));
  assert.equal(new Set(data.map(p=>p.slug)).size,files.length,'Duplicate article slugs');
  const tags=[...new Set(data.flatMap(p=>p.tags||[]))];
- const routes=['/','/work','/work/enterprise-ai-workflows','/work/industrial-data-architecture','/work/ai-recruitment-platform','/projects','/experience','/about','/resume','/lab','/lab/ask','/lab/role-fit','/blog','/contact','/privacy',...data.map(p=>'/blog/'+encodeURIComponent(p.slug)),...tags.map(t=>'/blog/tag/'+encodeURIComponent(t))];
+ const routes=['/','/work','/work/enterprise-ai-workflows','/work/industrial-data-architecture','/work/ai-recruitment-platform','/work/graphrag-interview-intelligence','/work/enterprise-transportation-platform','/work/teamorbit','/recruiters','/expertise','/consulting','/projects','/experience','/about','/resume','/lab','/lab/ask','/lab/role-fit','/blog','/contact','/privacy',...data.map(p=>'/blog/'+encodeURIComponent(p.slug)),...tags.map(t=>'/blog/tag/'+encodeURIComponent(t))];
  for(let i=0;i<routes.length;i+=8)await Promise.all(routes.slice(i,i+8).map(check));
  const root=await get('/');assert.equal(root.headers.get('x-content-type-options'),'nosniff');assert.equal(root.headers.get('x-frame-options'),'DENY');
  const pdf=await get('/Jadamal-Mahendra-April-2025.pdf');assert.equal(pdf.status,200);assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
