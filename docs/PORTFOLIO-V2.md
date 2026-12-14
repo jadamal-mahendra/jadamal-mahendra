@@ -19,3 +19,6 @@ Run: npm install; npm test; npm run build; npm run typecheck; npm audit --audit-
 
 ## Validation update
 Initial CI passed install, tests, build, TypeScript and generated all 139 blog routes. Dependency audit identified GHSA-68fv-2mgg-jv7q; pin source-map-js to patched 1.2.2 and re-run the full gate. Initial Vercel preview reached READY; visual and runtime validation remains pending.
+
+## Runtime regression gate
+`npm run smoke` starts the built site on localhost, validates static route HTTP responses and canonical metadata, all legacy blog article and tag URLs, the archived PDF response signature, unknown routes, security headers, robots and the disabled AI endpoint. No AI provider request or email is sent. A passing smoke run does not certify visual quality, accessibility or enabled AI functionality.
