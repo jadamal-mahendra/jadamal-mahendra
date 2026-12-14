@@ -5,7 +5,7 @@ export const site = {
   name: 'Jadamal Mahendra',
   title: 'AI Engineering & Technical Lead',
   url: 'https://jadamalmahendra.inowix.io',
-  description: 'Technical leadership, enterprise software architecture and practical AI engineering. Explore selected engineering work, experience and an interactive professional assistant.',
+  description: 'Jadamal Mahendra — AI Engineering & Technical Lead in Pune, India. Applied AI, enterprise software architecture, full-stack engineering and technical delivery.',
   linkedin: 'https://www.linkedin.com/in/jadamalmahendra/',
   github: 'https://github.com/jadamal-mahendra',
   email: 'jadamalmahendra@gmail.com'
@@ -16,9 +16,9 @@ export const experience = [
   {company:'Oodles Technologies',title:'Lead Software Developer',period:'May 2021 – Mar 2023',summary:'Web and mobile delivery, real-time features and developer mentoring.',skills:['React','React Native','TypeScript','WebSockets']}
 ];
 export const cases = [
-  {slug:'enterprise-ai-workflows',label:'AI ENGINEERING',title:'Enterprise AI workflows',summary:'Agent-assisted development and repeatable engineering workflows.',problem:'How can teams introduce AI assistance without losing engineering discipline?',approach:'Separate planning, implementation and review responsibilities; make context and quality checks explicit.',contribution:'The existing public portfolio describes AI agent orchestration and automation work.',outcome:'Public technical overview; measured impact and client-specific details await verification.',skills:['Agentic workflows','Context engineering','Automation']},
-  {slug:'industrial-data-architecture',label:'DATA ARCHITECTURE',title:'Industrial data architecture',summary:'Designing data foundations for industrial monitoring and enterprise applications.',problem:'Industrial monitoring requires structured, reliable data across devices and organisations.',approach:'Relational modelling, time-series storage and migration planning with clear validation boundaries.',contribution:'The existing public portfolio describes IIoT database design and migration work.',outcome:'Public technical overview; architecture diagrams and outcome metrics await approval.',skills:['PostgreSQL','TimescaleDB','Data modelling']},
-  {slug:'ai-recruitment-platform',label:'ENTERPRISE SOFTWARE',title:'AI-enabled recruitment platform',summary:'Role-aware applications supporting recruitment and HR workflows.',problem:'Recruitment workflows span multiple roles and sensitive candidate information.',approach:'Typed application boundaries, role-based access and AI-assisted workflow design.',contribution:'The existing public portfolio describes enterprise HRMS and recruitment development.',outcome:'Public technical overview; client-specific implementation and measured outcomes await approval.',skills:['Next.js','TypeScript','Prisma','RBAC']}
+  {slug:'enterprise-ai-workflows',label:'AI ENGINEERING',title:'Enterprise AI workflows',summary:'Designing agent-assisted delivery workflows with explicit context, quality checks and review responsibilities.',problem:'How can teams introduce AI assistance without losing engineering discipline?',approach:'Separate planning, implementation and review responsibilities; make context and quality checks explicit.',contribution:'The existing public portfolio describes AI agent orchestration and automation work.',outcome:'Public technical overview; measured impact and client-specific details await verification.',skills:['Agentic workflows','Context engineering','Automation']},
+  {slug:'industrial-data-architecture',label:'DATA ARCHITECTURE',title:'Industrial data architecture',summary:'Relational and time-series data foundations for industrial monitoring, migration and analytics.',problem:'Industrial monitoring requires structured, reliable data across devices and organisations.',approach:'Relational modelling, time-series storage and migration planning with clear validation boundaries.',contribution:'The existing public portfolio describes IIoT database design and migration work.',outcome:'Public technical overview; architecture diagrams and outcome metrics await approval.',skills:['PostgreSQL','TimescaleDB','Data modelling']},
+  {slug:'ai-recruitment-platform',label:'ENTERPRISE SOFTWARE',title:'AI-enabled recruitment platform',summary:'Building role-aware recruitment and HR applications with AI-assisted workflows and secure access boundaries.',problem:'Recruitment workflows span multiple roles and sensitive candidate information.',approach:'Typed application boundaries, role-based access and AI-assisted workflow design.',contribution:'The existing public portfolio describes enterprise HRMS and recruitment development.',outcome:'Public technical overview; client-specific implementation and measured outcomes await approval.',skills:['Next.js','TypeScript','Prisma','RBAC']}
 ];
 export const projects = [
   {name:'TeamOrbit',status:'In development',summary:'Personal workforce management product. Focused on core HR workflows and secure multi-tenancy.'},
@@ -27,10 +27,10 @@ export const projects = [
   {name:'Government Benefits Finder',status:'Planned',summary:'Source-backed discovery of government schemes and eligibility information.'}
 ];
 export const capabilities = [
-  {title:'AI engineering',text:'Agent-assisted workflows, grounded assistants and evaluation-oriented implementation.'},
-  {title:'Enterprise architecture',text:'Typed application boundaries, API design, relational modelling and scalable interfaces.'},
-  {title:'Engineering leadership',text:'Technical delivery, team collaboration, mentoring and maintainable development practices.'},
-  {title:'Product delivery',text:'Turning complex requirements into usable software and iterative releases.'}
+  {title:'AI engineering',text:'Agent orchestration, grounded AI assistants, context engineering and evaluation-oriented development.'},
+  {title:'Enterprise architecture',text:'System design, APIs, relational modelling, multi-tenant architecture and scalable application interfaces.'},
+  {title:'Engineering leadership',text:'Architecture decisions, team coordination, developer mentoring and engineering quality practices.'},
+  {title:'Product delivery',text:'Requirements analysis, technical implementation and iterative delivery of enterprise software.'}
 ];
 export const evidence = [
   {id:'profile',title:'Professional profile',url:'/about',text:site.description},
