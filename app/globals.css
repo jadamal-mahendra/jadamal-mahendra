@@ -13,3 +13,14 @@ html[data-theme=dark]{--art-surface:#1b2330;--art-edge:#15202d;--art-line:#50678
 .case-card:hover .engineering-case{background:var(--art-accent-soft)}
 .case-figure{max-width:760px;margin:0 0 30px;border:1px solid var(--line)}.case-figure figcaption{font-size:12px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}.engineering-detail{padding:22px}.engineering-detail svg{max-height:290px}
 @media(max-width:650px){.engineering-hero{max-width:100%;padding:14px}.engineering-hero svg{max-height:360px}.engineering-detail{padding:12px}}
+
+/* Art direction v3: editorial cover art, not dashboard placeholders. */
+.editorial-hero,.editorial-cover{padding:0;overflow:hidden;background:#101b2a;color:#d7e4f5;border:0;min-height:0}
+.editorial-hero{border-radius:4px;box-shadow:0 20px 45px rgba(16,26,42,.12);max-width:none}
+.editorial-hero svg{display:block;width:100%;height:auto;max-height:none;aspect-ratio:460/454}
+.editorial-cover svg{display:block;width:100%;height:auto;aspect-ratio:360/236;max-height:none;transition:transform .35s cubic-bezier(.2,.65,.3,1)}
+.case-card:hover .editorial-cover svg{transform:scale(1.035)}
+.case-card{overflow:hidden;border-radius:3px}
+html[data-theme=dark] .editorial-hero{box-shadow:0 20px 45px rgba(0,0,0,.23);outline:1px solid #344459}
+@media(max-width:650px){.editorial-hero{max-width:460px;width:100%;padding:0}.editorial-hero svg{max-height:none}}
+@media(prefers-reduced-motion:reduce){.case-card:hover .editorial-cover svg{transform:none}}
