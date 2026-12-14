@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cases,capabilities } from '@/lib/profile';
+import { CaseArt } from './EngineeringArt';
 export function Intro({eyebrow,title,children}:{eyebrow:string,title:string,children:ReactNode}){return <div className="intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><div className="lede">{children}</div></div>}
-export function CaseCards(){return <div className="case-grid">{cases.map((c,i)=><Link className="case-card" key={c.slug} href={'/work/'+c.slug}><div className="case-art" aria-hidden="true"><svg viewBox="0 0 280 120" fill="none"><path d={i===0?'M18 60H75L118 25L162 60L205 25L262 60M75 60L118 95L162 60L205 95L262 60':i===1?'M18 85H262M30 85V55H65V35H100V70H135V20H170V50H205V30H242V85':'M22 25H105V95H22ZM175 25H258V95H175ZM105 60H175'} stroke="currentColor" strokeWidth="1.5"/>{[0,1,2,3,4].map((n)=><circle key={n} cx={30+n*55} cy={60} r="4" fill="currentColor"/>)}</svg><span>0{i+1}</span></div><div className="case-copy"><p className="eyebrow">{c.label}</p><h3>{c.title} <span aria-hidden="true">↗</span></h3><p>{c.summary}</p></div></Link>)}</div>}
+export function CaseCards(){return <div className="case-grid">{cases.map((c,i)=><Link className="case-card" key={c.slug} href={'/work/'+c.slug}><CaseArt slug={c.slug} index={i}/><div className="case-copy"><p className="eyebrow">{c.label}</p><h3>{c.title} <span aria-hidden="true">↗</span></h3><p>{c.summary}</p></div></Link>)}</div>}
 export function Capabilities(){return <div className="cap-grid">{capabilities.map((c,i)=><article key={c.title}><span className="number">0{i+1}</span><h3>{c.title}</h3><p>{c.text}</p></article>)}</div>}
