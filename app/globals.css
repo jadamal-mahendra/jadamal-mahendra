@@ -24,3 +24,5 @@ html[data-theme=dark]{--art-surface:#1b2330;--art-edge:#15202d;--art-line:#50678
 html[data-theme=dark] .editorial-hero{box-shadow:0 20px 45px rgba(0,0,0,.23);outline:1px solid #344459}
 @media(max-width:650px){.editorial-hero{max-width:460px;width:100%;padding:0}.editorial-hero svg{max-height:none}}
 @media(prefers-reduced-motion:reduce){.case-card:hover .editorial-cover svg{transform:none}}
+
+.editorial-hero-image{display:block;width:100%;height:auto;aspect-ratio:460/454}

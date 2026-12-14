@@ -32,57 +32,7 @@ function DiagramArt({slug,index=0,detail=false}:{slug:string;index?:number;detai
 }
 
 // Original editorial vector artwork. All shapes are deterministic, local and conceptual.
-type V3 = [number,number,number];
-const TAU=Math.PI*2;
-function projection([x,y,z]:V3):V3{
- const a=-.30,b=.65;
- const x1=x*Math.cos(a)-y*Math.sin(a), y1=x*Math.sin(a)+y*Math.cos(a);
- const y2=y1*Math.cos(b)-z*Math.sin(b), z2=y1*Math.sin(b)+z*Math.cos(b);
- const s=1+z2/900;
- return [x1*s,y2*s,z2];
-}
-function torus(u:number,v:number):V3{
- const radius=112+42*Math.cos(v);
- return projection([radius*Math.cos(u),radius*Math.sin(u),42*Math.sin(v)]);
-}
-function mesh(){
- const result:{d:string;z:number;light:number}[]=[];
- const U=56,V=16;
- for(let i=0;i<U;i++)for(let j=0;j<V;j++){
-  const u=i*TAU/U,v=j*TAU/V,du=TAU/U,dv=TAU/V;
-  const p=[torus(u,v),torus(u+du,v),torus(u+du,v+dv),torus(u,v+dv)];
-  const normal=projection([Math.cos(u+du/2)*Math.cos(v+dv/2),Math.sin(u+du/2)*Math.cos(v+dv/2),Math.sin(v+dv/2)]);
-  const light=Math.max(0,Math.min(1,.48+.38*(-normal[0]*.52-normal[1]*.67+normal[2]*.53)));
-  result.push({d:p.map(([x,y],k)=>(k?'L':'M')+(x+230).toFixed(2)+' '+(y+210).toFixed(2)).join(' ')+'Z',z:p.reduce((s,k)=>s+k[2],0)/4,light});
- }
- return result.sort((a,b)=>a.z-b.z);
-}
-const facets=mesh();
-function tone(n:number){return 'rgb('+Math.round(25+n*150)+','+Math.round(47+n*155)+','+Math.round(83+n*164)+')'}
-export function HeroArt(){
- const id=useId().replace(/[^a-zA-Z0-9_-]/g,'');
- return <div className="hero-art editorial-hero" aria-hidden="true">
- <svg viewBox="0 0 460 454" fill="none" focusable="false">
- <defs>
- <radialGradient id={id+'bg'} cx=".55" cy=".40" r=".75"><stop stopColor="#273b58"/><stop offset=".55" stopColor="#111b2a"/><stop offset="1" stopColor="#0b111b"/></radialGradient>
- <radialGradient id={id+'core'} cx=".28" cy=".22" r=".9"><stop stopColor="#edf7ff"/><stop offset=".25" stopColor="#a6d3f9"/><stop offset=".58" stopColor="#4275bb"/><stop offset="1" stopColor="#142943"/></radialGradient>
- <linearGradient id={id+'arc'} x1="0" x2="1" y1="0" y2="1"><stop stopColor="#9cd2ff" stopOpacity=".1"/><stop offset=".5" stopColor="#b4d8ff" stopOpacity=".85"/><stop offset="1" stopColor="#769bcf" stopOpacity=".15"/></linearGradient>
- <radialGradient id={id+'shadow'}><stop stopColor="#000" stopOpacity=".75"/><stop offset="1" stopColor="#000" stopOpacity="0"/></radialGradient>
- <pattern id={id+'grid'} width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#9db1cb" strokeOpacity=".075"/></pattern>
- </defs>
- <rect width="460" height="454" fill={'url(#'+id+'bg)'}/><rect width="460" height="454" fill={'url(#'+id+'grid)'}/>
- <ellipse cx="230" cy="357" rx="166" ry="43" fill={'url(#'+id+'shadow)'}/>
- <g stroke="#96b7df" strokeOpacity=".18"><circle cx="230" cy="210" r="185" strokeDasharray="2 7"/><circle cx="230" cy="210" r="164"/><path d="M230 23v374M43 210h374"/></g>
- <g transform="rotate(-27 230 210)"><ellipse cx="230" cy="210" rx="200" ry="77" stroke={'url(#'+id+'arc)'} strokeWidth="1.2"/><circle cx="411" cy="177" r="3.6" fill="#b4d8ff"/><circle cx="52" cy="245" r="2.5" fill="#91aaca"/></g>
- <g>{facets.filter(p=>p.z<0).map((p,i)=><path key={i} d={p.d} fill={tone(p.light)} stroke={tone(p.light)} strokeWidth=".65" strokeLinejoin="round"/>)}</g>
- <circle cx="230" cy="210" r="53" fill="#73b6ff" opacity=".06"/><circle cx="230" cy="210" r="43" fill={'url(#'+id+'core)'} stroke="#b9ddfa" strokeOpacity=".65"/>
- <path d="M195 209c8-23 30-36 52-29" stroke="#eef7ff" strokeOpacity=".7" strokeWidth="1.2" strokeLinecap="round"/>
- <g>{facets.filter(p=>p.z>=0).map((p,i)=><path key={i} d={p.d} fill={tone(p.light)} stroke={tone(p.light)} strokeWidth=".65" strokeLinejoin="round"/>)}</g>
- <g stroke="#b4d0f1" strokeOpacity=".48" fill="none"><path d="M36 72h22m-22 0v22M424 72h-22m22 0v22M36 367h22m-22 0v-22M424 367h-22m22 0v-22"/><path d="M329 99l28-28h58M130 313l-29 31H44"/></g>
- <g fontFamily={mono} fontSize="9" fill="#9fb7d4" letterSpacing="1"><text x="26" y="32">MJ / 001</text><text x="434" y="32" textAnchor="end">SYSTEMS STUDY</text><text x="415" y="64" textAnchor="end">01 / CONNECTION</text><text x="44" y="358">02 / CONTINUITY</text></g>
- <g transform="translate(26 407)"><path d="M0 0H408" stroke="#91aacd" strokeOpacity=".3"/><text x="0" y="18" fill="#f1f6ff" fontSize="12" fontWeight="600" letterSpacing=".4">Intelligence is a system.</text><text x="408" y="18" fill="#9fb7d4" fontFamily={mono} fontSize="9" textAnchor="end">FORM / FUNCTION</text></g>
- </svg></div>
-}
+export function HeroArt(){return <div className="hero-art editorial-hero" aria-hidden="true"><img className="editorial-hero-image" src="/art/intelligence-study.svg" width={460} height={454} alt="" fetchPriority="high" decoding="async"/></div>}
 function Plane({x,y,w=114,h=54,depth=16,color='#7199cb',top='#d8e6f8'}:{x:number;y:number;w?:number;h?:number;depth?:number;color?:string;top?:string}){
  return <g transform={'translate('+x+' '+y+')'}><path d={'M0 0 '+w/2+' '+(-h/2)+' '+w+' 0 '+w/2+' '+h/2+'Z'} fill={top} stroke="#e9f2ff" strokeOpacity=".48"/><path d={'M0 0v'+depth+'l'+w/2+' '+h/2+'v-'+depth+'Z'} fill={color}/><path d={'M'+w/2+' '+h/2+'v'+depth+'l'+w/2+' '+(-h/2)+'v-'+depth+'Z'} fill={color} opacity=".64"/></g>
 }
