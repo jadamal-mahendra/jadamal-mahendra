@@ -16,3 +16,6 @@ Release blockers:
 - Phase 2 and Phase 3 are intentionally not implemented in this baseline.
 
 Run: npm install; npm test; npm run build; npm run typecheck; npm audit --audit-level=high.
+
+## Validation update
+Initial CI passed install, tests, build, TypeScript and generated all 139 blog routes. Dependency audit identified GHSA-68fv-2mgg-jv7q; pin source-map-js to patched 1.2.2 and re-run the full gate. Initial Vercel preview reached READY; visual and runtime validation remains pending.
