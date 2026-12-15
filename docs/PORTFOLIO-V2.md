@@ -28,3 +28,6 @@ Approved follow-up: recruiter hub, expertise matrix, project collaboration page,
 
 ## Professional evidence review
 Employment designation reconciled to Lead Software Engineer, separate from the AI/technical leadership positioning. Updated HTML resume and explicitly labeled one-page December 2026 review PDF. Previous PDF preserved. Contribution summaries expanded based on prior public portfolio and sanitized owner-provided professional information. Do not publish internal ticket counts, proprietary screenshots or unapproved credentials. Earlier career dates, education, certifications, independently verified outcomes, role-specific reference evidence and genuine approved visuals remain release gates. No claims of independent credential validation.
+
+## Owner-directed résumé revision
+Original April 2025 two-page FlowCV PDF retained. The new download uses the original PDF structure, font and two rows of rounded badges; only the SKILLS content stream region has been replaced. No personal projects, dates, employment titles, educational details or award content added. Old archive is retained. Supersedes the one-page review draft. The HTML portfolio remains a separate expanded professional overview. The original titles and experience wording in the PDF are deliberately unchanged per owner request.
