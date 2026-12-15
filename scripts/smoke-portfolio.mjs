@@ -16,7 +16,7 @@ try{
  const routes=['/','/work','/work/enterprise-ai-workflows','/work/industrial-data-architecture','/work/ai-recruitment-platform','/work/graphrag-interview-intelligence','/work/enterprise-transportation-platform','/work/teamorbit','/recruiters','/expertise','/consulting','/projects','/experience','/about','/resume','/lab','/lab/ask','/lab/role-fit','/blog','/contact','/privacy',...data.map(p=>'/blog/'+encodeURIComponent(p.slug)),...tags.map(t=>'/blog/tag/'+encodeURIComponent(t))];
  for(let i=0;i<routes.length;i+=8)await Promise.all(routes.slice(i,i+8).map(check));
  const root=await get('/');assert.equal(root.headers.get('x-content-type-options'),'nosniff');assert.equal(root.headers.get('x-frame-options'),'DENY');
- const pdf=await get('/Jadamal-Mahendra-April-2025.pdf');assert.equal(pdf.status,200);assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
+ for(const path of ['/Jadamal-Mahendra-April-2025.pdf','/Jadamal-Mahendra-Resume-Review.pdf']){const pdf=await get(path);assert.equal(pdf.status,200);const bytes=Buffer.from(await pdf.arrayBuffer());assert.equal(bytes.subarray(0,5).toString(),'%PDF-');assert.ok(bytes.toString('ascii').trimEnd().endsWith('%%EOF'),path+' invalid PDF trailer');}
  for(const path of ['/unknown-portfolio-route','/blog/unknown-portfolio-article','/work/unknown-portfolio-case'])assert.equal((await get(path)).status,404,path);
  const robots=await get('/robots.txt');assert.match(await robots.text(),/Disallow:\s*\//i);
  const ai=await fetch(base+'/api/ai',{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify({mode:'ask',input:'What is documented?',consent:true})});assert.equal(ai.status,503,'AI must be disabled in validation');
