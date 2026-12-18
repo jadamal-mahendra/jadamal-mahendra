@@ -1,0 +1,7 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { cases,allCases,capabilities } from '@/lib/profile';
+import { CaseArt } from './EngineeringArt';
+export function Intro({eyebrow,title,children}:{eyebrow:string,title:string,children:ReactNode}){return <div className="intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><div className="lede">{children}</div></div>}
+export function CaseCards({all=false}:{all?:boolean}={}){return <div className="case-grid">{(all?allCases:cases).map((c,i)=><Link className="case-card" key={c.slug} href={'/work/'+c.slug}>{i<3?<CaseArt slug={c.slug} index={i}/>:<div className="additional-case-art" aria-hidden="true"><span>0{i+1} / ENGINEERING</span><strong>{c.label}</strong><svg viewBox="0 0 200 72" fill="none"><path d="M20 36H70L100 14l30 22h50M70 36l30 22 30-22" stroke="currentColor" strokeWidth="1.2"/>{[20,70,100,130,180].map((x,j)=><circle key={j} cx={x} cy={j===2?14:36} r="5" fill="currentColor"/>)}</svg><small>CONCEPT OVERVIEW</small></div>}<div className="case-copy"><p className="eyebrow">{c.label}</p><h3>{c.title}</h3><p>{c.summary}</p><div className="case-skills">{c.skills.slice(0,3).map(s=><span key={s}>{s}</span>)}</div><div className="case-action">Explore case study <span aria-hidden="true">↗</span></div></div></Link>)}</div>}
+export function Capabilities(){return <div className="cap-grid">{capabilities.map((c,i)=><article key={c.title}><span className="number" aria-hidden="true">0{i+1}</span><h3>{c.title}</h3><p>{c.text}</p></article>)}</div>}

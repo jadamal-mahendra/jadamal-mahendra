@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateInput,selectSources} from '../lib/ai-guard.mjs';
+test('rejects missing consent, invalid mode and oversized input',()=>{assert.equal(validateInput({mode:'ask',input:'test'}),null);assert.equal(validateInput({mode:'admin',input:'test',consent:true}),null);assert.equal(validateInput({mode:'ask',input:'x'.repeat(1001),consent:true}),null)});
+test('validates and normalizes allowed modes',()=>{assert.deepEqual(validateInput({mode:'ask',input:' question ',consent:true}),{mode:'ask',input:'question'});assert.equal(validateInput({mode:'role-fit',input:' ',consent:true}),null)});
+test('sources are deduplicated and allowlisted',()=>{assert.deepEqual(selectSources(['a','a','bad'],[{id:'a',title:'Title',url:'/work'}]),[{id:'a',title:'Title',url:'/work'}])});

@@ -1,0 +1,3 @@
+import {site} from '@/lib/profile';import {Intro,Capabilities} from '@/components/Content';import {metadata as seo} from '@/lib/seo';import Link from 'next/link';
+export const metadata=seo('About',site.description,'/about');
+export default function Page(){return <div className="wrap page"><Intro eyebrow="PROFILE" title={site.name}><p>{site.title}. {site.description}</p></Intro><Capabilities/><section className="section"><h2>Professional background</h2><p>Explore the documented employment history and selected engineering work.</p><div className="actions"><Link className="button" href="/experience">Experience</Link><Link className="button" href="/resume">Résumé</Link><a className="button" href={site.linkedin}>LinkedIn ↗</a></div></section></div>}

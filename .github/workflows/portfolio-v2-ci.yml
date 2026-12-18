@@ -1,0 +1,28 @@
+name: Portfolio v2 validation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [portfolio-v2]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run smoke
+      - name: Validate original-format resume
+        run: |
+          python -m pip install --disable-pip-version-check pymupdf==1.26.7
+          python scripts/verify-resume.py
+      - run: npm audit --audit-level=high

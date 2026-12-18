@@ -1,0 +1,3 @@
+import {projects} from '@/lib/profile';import {Intro} from '@/components/Content';import {metadata as seo} from '@/lib/seo';
+export const metadata=seo('Personal projects','Independent products and development interests.','/projects');
+export default function Page(){return <div className="wrap page"><Intro eyebrow="INDEPENDENT WORK" title="Personal projects."><p>Product development is iterative. Status reflects planning and development, not a claim of commercial availability.</p></Intro><div className="two-grid">{projects.map(p=><article className="panel" key={p.name}><p className="eyebrow">{p.status}</p><h2>{p.name}</h2><p>{p.summary}</p></article>)}</div></div>}
